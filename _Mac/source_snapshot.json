@@ -49,8 +49,8 @@
     "agent/custom/action/auto_treatment/auto_treatment_cycle.py": "c16280bc4508369ca03fe559e82fedf1143173150a35641666b0f520272db9e4",
     "agent/custom/action/auto_treatment/__init__.py": "af81c5d8d26c9fce291e683315f972883889cc8eed8bbef89c3597b8676ff988",
     "agent/custom/action/march/dispatch_panel.py": "079af94bf86e045f7e94f7687def8fbc619bcfb5f959eb4b5ea5c6a852585df4",
-    "agent/custom/action/march/march.py": "97114edff79c1868c41d79a0ffb96bc5ebe1dc88199cf8098c06c44e4d884cf1",
-    "agent/custom/action/march/README.md": "6f547d89f383b0daf75f144600a2ea18319537addbdd05bf2725b3202108e5e0",
+    "agent/custom/action/march/march.py": "027e46b88af2f858847a50389dd158f2c3ecf14098fec50325f696b7dce8b2dd",
+    "agent/custom/action/march/README.md": "14d449eeeaa552a4c38018f7dbdf724296acfafa453260b3d91d55bda73e32a1",
     "agent/custom/action/march/state.py": "ae0cd1d7cf9897168202bc957832decf2e799cbf02d58684713ca0f4c3a130c9",
     "agent/custom/action/march/__init__.py": "6fabab970a6c98db51d94750bbbcd687983bfbb2fd8c61128897b41ea0ca5c6e",
     "agent/custom/action/stop_auto_help/stop_auto_help.py": "fb2642a1945850fa4107c02c093e4f8aa6ee834bb2dec77d0e59c28ca906388f",
@@ -156,7 +156,7 @@
     "resource/base/pipeline/Interface/RunConfiguredCase.json": "05dcde1535816dc3c0bb753315d2a2b46b3cb54e2ab6c6c628d1dac0d26c3425",
     "resource/base/pipeline/Common/Scene/InnerCity.json": "dfa8a1a45219ab684b8c8f117d26c0afc342e72dd7ccecdd35c877586e37b649",
     "tests/test_config_basic.py": "575b56f133dd71c5854db6b2329ce7311d328ec8cf47fd5dfcc568e68c66838e",
-    "tests/test_march_basic.py": "79c3bba6ad421361f79a6a8c67cd34fb3ecdc576e391a0507dba83a0d37d5b0a",
+    "tests/test_march_basic.py": "6da4a64e5e810dc11f71c44771ee2902c4d00b1649bff8b112097c28d3c79c77",
     "licenses/MaaFramework-LICENSE.md": "446e755fae55ff034bbb21be44670b5f116c2b2667947e7036f2bfe6632539a8",
     "licenses/MXU-LICENSE.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
     "AGENTS.md": "b6ea8bd68783bf5062b3c6961a6cc1a04eeeb748b8a154b32ca81b07afbcb9ee",
@@ -315,6 +315,17 @@
       "files": [
         "agent/custom/action/march/march.py",
         "agent/custom/action/march/README.md"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "feature": "通用行军队号裁剪向上保留缩放余量，修复选中第2队后数字顶部被截断",
+      "source_commit": "2ff01a8f1b944db85fcefe569c1d164c5daee7b8",
+      "includes_uncommitted_worktree": true,
+      "files": [
+        "agent/custom/action/march/march.py",
+        "agent/custom/action/march/README.md",
+        "tests/test_march_basic.py"
       ]
     }
   ]

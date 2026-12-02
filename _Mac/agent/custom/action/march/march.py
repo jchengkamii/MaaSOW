@@ -265,6 +265,8 @@ class March(DispatchPanel):
         size = round(110 * scale)
         if top < h * .75 or top + size > h * .98:
             raise RuntimeError("气泡不在底部队列上方")
+        # 气泡定位略偏下时仍保留完整队号，只扩展数字区域，不移动头像或点击点。
+        number_top = max(0, int(size * .72) - round(8 * w / 720))
         slots = []
         busy = []
         for i, x in enumerate(centers):
@@ -274,7 +276,7 @@ class March(DispatchPanel):
                 raise RuntimeError("队列区域超出截图")
             blocked = self.templates(crop, "locked", .65) or self.templates(crop, "monthly", .65)
             # Positive number recognition is required; unknown slots are never clicked.
-            numbered = False if blocked else self.slot_number(crop[int(size * .72):, :int(size * .25)], i + 1)
+            numbered = False if blocked else self.slot_number(crop[number_top:, :int(size * .25)], i + 1)
             slots.append((numbered, (x, top + size / 2), portrait(crop)))
             busy.append(self.slot_busy(image, left, top, size))
         return selected + 1, slots, busy

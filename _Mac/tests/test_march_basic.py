@@ -194,6 +194,41 @@ class MarchBasicTests(unittest.TestCase):
             f.panel(f.screenshot())
         f.click.assert_not_called()
 
+    def test_squad_number_keeps_top_strokes_after_panel_bubble_offset(self):
+        from maa.define import Rect
+        digit=np.array([[1,1,1,1,1],[0,0,0,0,1],[0,0,0,0,1],
+                        [1,1,1,1,1],[1,0,0,0,0],[1,0,0,0,0],[1,1,1,1,1]],dtype=np.uint8)
+        for factor in (1,2):
+            with self.subTest(scale=factor):
+                f=self.flow(March)
+                image=np.zeros((1317*factor,720*factor,3),dtype=np.uint8)
+                glyph=np.repeat(np.repeat(digit,2*factor,axis=0),2*factor,axis=1)
+                # 复现失败原图：旧区域上沿裁掉队号顶部，气泡和第 2 队位置均有效。
+                y,x=1171*factor,235*factor
+                image[y:y+glyph.shape[0],x:x+glyph.shape[1]]=glyph[:,:,None]*255
+                f.screenshot.return_value=image
+                hit=SimpleNamespace(box=Rect(279*factor,180*factor,40*factor,35*factor))
+                f.templates=Mock(side_effect=lambda _image,name,*_: [hit] if name == 'bubble' else [])
+                def ocr(crop,expected=None,only_rec=False):
+                    if expected == ['^出征$']:
+                        return [SimpleNamespace(text='出征')]
+                    mask=crop.max(axis=2)>0
+                    yy,xx=np.nonzero(mask)
+                    if expected == ['^2$'] and len(yy):
+                        bounds=mask[yy.min():yy.max()+1,xx.min():xx.max()+1]
+                        if np.array_equal(bounds,glyph):
+                            return [SimpleNamespace(text='2')]
+                    return []
+                f.ocr=Mock(side_effect=ocr)
+                selected,slots=f.wait_selected_panel(2)
+                self.assertEqual(2,selected)
+                self.assertTrue(slots[1][0])
+                self.assertEqual(2,f.screenshot.call_count)
+                image[:]=0
+                with self.assertRaisesRegex(RuntimeError,'队号校验通过 0'):
+                    f.panel(image)
+                f.click.assert_not_called()
+
     def test_transition_policy_is_shared_by_all_marches(self):
         for kind in (March,Pixiu,LingEr,FuHu):
             with self.subTest(kind=kind):
