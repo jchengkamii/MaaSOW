@@ -39,7 +39,7 @@
     "agent/__init__.py": "a97711a54108cda109e9044688b1369dd997707f2d0c0720f0b79c8b3292a2d4",
     "agent/custom/__init__.py": "50450906ea98e1c4e123618026eb5cf0ecfc9f6814457bdc580d261e45e62818",
     "agent/custom/action/auto_ling_er.py": "2268b7e8aa317452fcfa92de941b6c6705df6863d46e7dc73223c0dc879ac10e",
-    "agent/custom/action/auto_pixiu.py": "672dc44f6b41bc2f8d2d45d8348e9db2e9e963a04630ce577d66be43c15865f3",
+    "agent/custom/action/auto_pixiu.py": "ddf3c65481c526aad60b1ce76869cf822e635baf2c410a64200fffa57ce6ee7b",
     "agent/custom/action/README.md": "885ab6a0087f6528cd80bfe29e85c6e62e2e4240061b58d1e76816619f303786",
     "agent/custom/action/run_configured_case.py": "8361f1eef117431a554a4d2958e112cbfd371dcbb8f89de773fae497ef14cc1d",
     "agent/custom/action/__init__.py": "f296f3b0d35307a809859570c3dde429de805748e5cb8bec65d4b90b779993fe",
@@ -156,7 +156,7 @@
     "resource/base/pipeline/Interface/RunConfiguredCase.json": "05dcde1535816dc3c0bb753315d2a2b46b3cb54e2ab6c6c628d1dac0d26c3425",
     "resource/base/pipeline/Common/Scene/InnerCity.json": "dfa8a1a45219ab684b8c8f117d26c0afc342e72dd7ccecdd35c877586e37b649",
     "tests/test_config_basic.py": "575b56f133dd71c5854db6b2329ce7311d328ec8cf47fd5dfcc568e68c66838e",
-    "tests/test_march_basic.py": "6da4a64e5e810dc11f71c44771ee2902c4d00b1649bff8b112097c28d3c79c77",
+    "tests/test_march_basic.py": "01d12cecdb81358d976f0e65c1023f3adc8d7c20f1e7ad09529c14718b56753e",
     "licenses/MaaFramework-LICENSE.md": "446e755fae55ff034bbb21be44670b5f116c2b2667947e7036f2bfe6632539a8",
     "licenses/MXU-LICENSE.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
     "AGENTS.md": "b6ea8bd68783bf5062b3c6961a6cc1a04eeeb748b8a154b32ca81b07afbcb9ee",
@@ -325,6 +325,16 @@
       "files": [
         "agent/custom/action/march/march.py",
         "agent/custom/action/march/README.md",
+        "tests/test_march_basic.py"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "feature": "活动列表复位在滑动后识别到左端活动日历即结束，消除多余拖动",
+      "source_commit": "8d6ed8fc31885a14a694a775e612fda82296a676",
+      "includes_uncommitted_worktree": true,
+      "files": [
+        "agent/custom/action/auto_pixiu.py",
         "tests/test_march_basic.py"
       ]
     }

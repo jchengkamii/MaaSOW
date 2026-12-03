@@ -146,6 +146,11 @@ class Pixiu(March):
             if name is not None and self.region_text(f"^{name}$", (.15, .88, 1, 1), click=click):
                 return True
             current = self.tab_signature()
+            # 滑动后已看到最左侧的活动日历，就不再靠额外两次拖动确认边界。
+            if (name is None and toward_start and attempt > 0
+                    and any(text == "活动日历" for text, _x in current)):
+                self.engine.log("已在活动列表左端确认活动日历，结束复位")
+                return True
             same = (bool(current) and previous is not None and len(current) == len(previous)
                     and all(a[0] == b[0] and abs(a[1] - b[1]) <= 8
                             for a, b in zip(current, previous)))

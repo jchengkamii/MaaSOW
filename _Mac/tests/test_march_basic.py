@@ -66,7 +66,7 @@ class MarchBasicTests(unittest.TestCase):
                     return SimpleNamespace(wait=lambda:SimpleNamespace(succeeded=True))
                 f.controller=Mock()
                 f.controller.post_swipe.side_effect=swipe
-                f.tab_signature=Mock(side_effect=lambda:[('其他活动',position*40)])
+                f.tab_signature=Mock(side_effect=lambda:[('活动日历' if position == 0 else '其他活动',position*40)])
                 def text(pattern,region,click=False):
                     if region == (.15,.88,1,1):
                         self.assertEqual('^祥瑞聚宝$',pattern)
@@ -76,6 +76,7 @@ class MarchBasicTests(unittest.TestCase):
                         if len(directions) == 1:
                             self.assertEqual('右',directions[0])
                             self.assertEqual(0,position)
+                            self.assertEqual(1,f.controller.post_swipe.call_count)
                         return found_on == len(directions)-1
                     return True
                 f.region_text=Mock(side_effect=text)
@@ -90,7 +91,7 @@ class MarchBasicTests(unittest.TestCase):
                     self.assertTrue(any(c.args[0] == '^搜索灵[貅貔]$' for c in f.region_text.call_args_list))
                 expected=['右','左','右']
                 self.assertEqual(expected if found_on is None else expected[:found_on+1],directions)
-                self.assertLessEqual(f.controller.post_swipe.call_count,11)
+                self.assertLessEqual(f.controller.post_swipe.call_count,9)
 
     def test_pixiu_retries_recovered_lookup_without_waiting_for_hud(self):
         f=self.flow(Pixiu)
