@@ -5,11 +5,12 @@ import re
 import time
 from dataclasses import dataclass
 
+import numpy as np
 from maa.pipeline import JRecognitionType, JTemplateMatch
 from agent.custom.action.auto_pixiu import attack_count
 from agent.custom.action.march.dispatch_panel import NoFreeQueue, ZeroDisciples
 from agent.custom.action.march.march import March, similarity
-from agent.custom.action.march.state import MarchState as S, MarchTracker
+from agent.custom.action.march.state import MarchState as S, MarchTracker, parse_status
 
 
 def rally_level(value):
@@ -121,6 +122,23 @@ class LingEr(March):
                        abs(candidate.box.x - a.box.x) < 15 for a in anchors):
                 anchors.append(candidate)
         return sorted(anchors, key=lambda item: item.box.y)
+
+    def read_squad_status(self, crop, scale):
+        status, texts = super().read_squad_status(crop, scale)
+        if status is not None or '采集中' in texts:
+            return status, texts
+
+        # 半透明小队栏下的地图名字可能与坐标连成一串，保留状态栏亮白字后重读。
+        darkest = crop.min(axis=2)
+        white = (darkest >= 190) & (crop.max(axis=2) - darkest < 40)
+        if not white.any():
+            return status, texts
+        clean = np.repeat((white.astype(np.uint8) * 255)[:, :, None], 3, axis=2)
+        clean = np.pad(clean, ((4, 4), (4, 4), (0, 0)))
+        clean = clean.repeat(2, axis=0).repeat(2, axis=1)
+        recovered = [r.text for r in self.ocr(clean, only_rec=True)]
+        status = next((state for state in map(parse_status, recovered) if state is not None), None)
+        return status, texts + recovered
 
     def icon_button(self, name, region, timeout=8):
         deadline = time.monotonic() + timeout

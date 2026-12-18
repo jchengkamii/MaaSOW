@@ -277,6 +277,11 @@ class March(DispatchPanel):
             blocked = self.templates(crop, "locked", .65) or self.templates(crop, "monthly", .65)
             # Positive number recognition is required; unknown slots are never clicked.
             numbered = False if blocked else self.slot_number(crop[number_top:, :int(size * .25)], i + 1)
+            if i == 0 and not blocked and not numbered:
+                # 第一队数字可能被右边界截断，向右上方平移取样框，仍须识别为 1。
+                dx, dy = round(size * .12), round(size * .04)
+                shifted = crop[max(0, number_top - dy):size - dy, dx:dx + int(size * .25)]
+                numbered = self.slot_number(shifted, 1)
             slots.append((numbered, (x, top + size / 2), portrait(crop)))
             busy.append(self.slot_busy(image, left, top, size))
         return selected + 1, slots, busy
@@ -464,6 +469,10 @@ class March(DispatchPanel):
         # Timers below the status are never OCR input.
         crop = image[top - round(6 * scale):top + round(20 * scale),
                      left + round(43 * scale):x - round(5 * scale)]
+        status, texts = self.read_squad_status(crop, scale)
+        return SquadRow(avatar, status), texts
+
+    def read_squad_status(self, crop, scale):
         texts = [r.text for r in self.ocr(crop, only_rec=True)]
         status = next((s for s in map(parse_status, texts) if s is not None), None)
         if status is None:
@@ -477,7 +486,7 @@ class March(DispatchPanel):
             texts.extend(short)
             status = next((s for s in map(parse_status, short)
                            if s in (MarchState.ASSEMBLING, MarchState.FIGHTING, MarchState.RETURNING)), None)
-        return SquadRow(avatar, status), texts
+        return status, texts
 
 
     def dispatch(self, target, queue=None, select_target=None, timeout=15):

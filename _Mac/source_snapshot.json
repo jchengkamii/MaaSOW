@@ -38,7 +38,7 @@
     "agent/worker.py": "1358500698f58a37465bf40249105d409771e142a634fff1ea9e91fbf7037577",
     "agent/__init__.py": "a97711a54108cda109e9044688b1369dd997707f2d0c0720f0b79c8b3292a2d4",
     "agent/custom/__init__.py": "50450906ea98e1c4e123618026eb5cf0ecfc9f6814457bdc580d261e45e62818",
-    "agent/custom/action/auto_ling_er.py": "2268b7e8aa317452fcfa92de941b6c6705df6863d46e7dc73223c0dc879ac10e",
+    "agent/custom/action/auto_ling_er.py": "b3c5d8bb3f769a129f5708630f259db4e5c5819d6cba3d569af38c4a3d2a6885",
     "agent/custom/action/auto_pixiu.py": "ddf3c65481c526aad60b1ce76869cf822e635baf2c410a64200fffa57ce6ee7b",
     "agent/custom/action/README.md": "885ab6a0087f6528cd80bfe29e85c6e62e2e4240061b58d1e76816619f303786",
     "agent/custom/action/run_configured_case.py": "8361f1eef117431a554a4d2958e112cbfd371dcbb8f89de773fae497ef14cc1d",
@@ -49,7 +49,7 @@
     "agent/custom/action/auto_treatment/auto_treatment_cycle.py": "c16280bc4508369ca03fe559e82fedf1143173150a35641666b0f520272db9e4",
     "agent/custom/action/auto_treatment/__init__.py": "af81c5d8d26c9fce291e683315f972883889cc8eed8bbef89c3597b8676ff988",
     "agent/custom/action/march/dispatch_panel.py": "079af94bf86e045f7e94f7687def8fbc619bcfb5f959eb4b5ea5c6a852585df4",
-    "agent/custom/action/march/march.py": "027e46b88af2f858847a50389dd158f2c3ecf14098fec50325f696b7dce8b2dd",
+    "agent/custom/action/march/march.py": "8391291efde8005f6f30368c17e35b8af4a88962c6a5a610f1f867fa3ffa22d0",
     "agent/custom/action/march/README.md": "14d449eeeaa552a4c38018f7dbdf724296acfafa453260b3d91d55bda73e32a1",
     "agent/custom/action/march/state.py": "ae0cd1d7cf9897168202bc957832decf2e799cbf02d58684713ca0f4c3a130c9",
     "agent/custom/action/march/__init__.py": "6fabab970a6c98db51d94750bbbcd687983bfbb2fd8c61128897b41ea0ca5c6e",
@@ -336,6 +336,16 @@
       "files": [
         "agent/custom/action/auto_pixiu.py",
         "tests/test_march_basic.py"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "feature": "玲儿小队状态识别失败时提取亮白字重读，避免地图名字干扰",
+      "source_commit": "c92fa42a9c064f0f4d637dfbdf5cccb5ae9c4e3e",
+      "includes_uncommitted_worktree": true,
+      "files": [
+        "agent/custom/action/auto_ling_er.py",
+        "agent/custom/action/march/march.py"
       ]
     }
   ]
